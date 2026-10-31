@@ -47,6 +47,6 @@ describe("NavLinks", () => {
     render(<NavLinks />);
     expect(screen.getByRole("link", { name: "Sorting" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Algorithm guide" })).not.toHaveAttribute("aria-current");
-    for (const a of screen.getAllByRole("link")) expect(a.getAttribute("href")).toMatch(/^\/(sort|algorithms)$/);
+    for (const a of screen.getAllByRole("link")) expect(a.getAttribute("href")).toMatch(/^\/(sort|compare|algorithms)$/);
   });
 });

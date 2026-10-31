@@ -14,6 +14,9 @@ export default function HomePage() {
           <Link href="/sort" className="rounded-md bg-accent px-5 py-3 font-medium text-accent-fg">
             Open the visualizer
           </Link>
+          <Link href="/compare" className="rounded-md border border-line bg-surface px-5 py-3 font-medium hover:bg-surface-2">
+            Compare algorithms
+          </Link>
           <Link href="/algorithms" className="rounded-md border border-line bg-surface px-5 py-3 font-medium hover:bg-surface-2">
             Read the algorithm guide
           </Link>

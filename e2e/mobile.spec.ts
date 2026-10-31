@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { barValues, enterCustomArray } from "./helpers";
 
 test.describe("mobile viewport", () => {
-  for (const path of ["/", "/sort", "/algorithms"]) {
+  for (const path of ["/", "/sort", "/compare", "/algorithms"]) {
     test(`${path} has no horizontal page overflow`, async ({ page }) => {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -20,5 +20,18 @@ test.describe("mobile viewport", () => {
     expect(await barValues(page)).toEqual([1, 2, 3, 4, 5]);
     const bar = await page.getByTestId("viz").boundingBox();
     expect(bar!.width).toBeGreaterThan(200);
+  });
+
+  test("the comparison workspace is usable: lanes stack, controls reachable, a run completes", async ({ page }) => {
+    await page.goto("/compare");
+    await enterCustomArray(page, "5 1 4 2 3");
+    for (const name of ["Step all forward", "Step all backward", "Play all", "Skip all to end", "Restart all"]) {
+      await expect(page.getByRole("button", { name })).toBeVisible();
+    }
+    const a = await page.getByTestId("lane-bubble").boundingBox();
+    const b = await page.getByTestId("lane-merge").boundingBox();
+    expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1); // stacked vertically on a phone
+    await page.getByRole("button", { name: "Skip all to end" }).click();
+    await expect(page.getByTestId("shared-status")).toContainText("2 of 2 algorithms finished");
   });
 });

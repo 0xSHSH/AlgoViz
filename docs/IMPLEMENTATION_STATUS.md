@@ -1,6 +1,6 @@
 # Implementation status
 
-Last updated 2026-10-14. "Tested" means a test that exercises the feature ran and passed (see `docs/TESTING.md`).
+Last updated 2026-10-29. "Tested" means a test that exercises the feature ran and passed (see `docs/TESTING.md`).
 
 | Area | Status | Evidence / gap |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Last updated 2026-10-14. "Tested" means a test that exercises the feature ran an
 | Responsive layout | Partially implemented | Pixel 5 emulation only: no page overflow, controls usable |
 | SEO (metadata, sitemap, robots, canonical) | Implemented | builds; not validated by a test; no social card image |
 | Performance | Partially implemented | engine timing measured in Node; browser rendering not profiled |
-| Comparison workspace | Not started | |
+| Comparison workspace (2–4 algorithms, same input, lockstep playback, counts, engine time vs animation time, theory vs observed) | Tested | 26 engine unit tests, 24 component tests, 5 e2e + mobile + axe (Chromium). Rebuilt after an environment reset (see note below) |
 | Searching, graphs, data structures, dynamic programming | Not started | |
 | PostgreSQL, migrations, auth, saved data, dashboard | Not started | no database code exists |
 | Docker / Docker Compose | Not started | not needed until a database exists |
@@ -28,8 +28,22 @@ Last updated 2026-10-14. "Tested" means a test that exercises the feature ran an
 
 ## Next steps
 
-1. Comparison workspace on the existing engine (same array, separate `Player` per algorithm, coordinated step rate; time the engine separately from animation).
-2. Searching module (linear, binary with sorted-input check).
-3. Persistence: choose Prisma 7.10 and an auth library, add schema and migrations, test isolation between users.
-4. Graph, data-structure and DP modules.
-5. Manual accessibility review; profile rendering at 200 bars; add Firefox/WebKit projects.
+1. Searching module (linear, binary with sorted-input check).
+2. Persistence: choose Prisma 7.10 and an auth library, add schema and migrations, test isolation between users.
+3. Graph, data-structure and DP modules.
+4. Manual accessibility review; profile rendering at 200 bars; add Firefox/WebKit projects.
+
+## Note: work lost in an environment reset (2026-10-29)
+
+The authoring sandbox was reset and its workspace was wiped. Only the first delivered zip survived. Work that had been built and tested before the reset but **no longer exists** unless rebuilt (each is rebuilt and re-marked here only when it passes its tests again):
+
+| Lost work | Rebuilt? |
+| --- | --- |
+| Comparison workspace | Yes (this commit) |
+| Searching module + generic playback controller | No |
+| PostgreSQL schema, migrations, Better Auth, REST API, integration tests, account UI | No |
+| Graph module (7 algorithms, editor) | No |
+| Data-structure engine (7 structures) | No |
+| DATABASE.md, API.md, SECURITY.md, Docker Compose, CI with Postgres | No |
+
+The headline numbers quoted in earlier reports for those modules describe the lost work, not what is in this repository.

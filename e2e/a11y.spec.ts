@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Automated checks catch only a subset of accessibility problems. A pass here is not a
 // compliance claim; keyboard and screen-reader behavior still needs manual review.
 for (const theme of ["light", "dark"] as const) {
-  for (const path of ["/", "/sort", "/algorithms"]) {
+  for (const path of ["/", "/sort", "/compare", "/algorithms"]) {
     test(`axe finds no violations on ${path} (${theme})`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("algoviz-theme", t), theme);
       await page.goto(path);
