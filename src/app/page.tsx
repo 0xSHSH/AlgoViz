@@ -17,6 +17,9 @@ export default function HomePage() {
           <Link href="/compare" className="rounded-md border border-line bg-surface px-5 py-3 font-medium hover:bg-surface-2">
             Compare algorithms
           </Link>
+          <Link href="/search" className="rounded-md border border-line bg-surface px-5 py-3 font-medium hover:bg-surface-2">
+            Searching
+          </Link>
           <Link href="/algorithms" className="rounded-md border border-line bg-surface px-5 py-3 font-medium hover:bg-surface-2">
             Read the algorithm guide
           </Link>

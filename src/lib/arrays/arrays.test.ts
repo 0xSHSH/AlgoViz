@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ARRAY_KINDS, clampSize, generateArray, shuffled } from "./generators";
+import { ARRAY_KINDS, clampSize, generateArray, SEARCH_ARRAY_KINDS, shuffled } from "./generators";
 import { MAX_ARRAY_SIZE, MAX_VALUE, MIN_VALUE } from "./limits";
 import { parseCustomArray } from "./parse";
 
@@ -95,6 +95,13 @@ describe("generateArray", () => {
         expect(v).toBeLessThanOrEqual(MAX_VALUE);
       }
     }
+  });
+  it("sorted is non-decreasing, deterministic, and only offered to the searching module", () => {
+    const a = generateArray("sorted", 50, 3);
+    expect(a).toEqual([...a].sort((x, y) => x - y));
+    expect(a).toEqual(generateArray("sorted", 50, 3));
+    expect(SEARCH_ARRAY_KINDS.map((k) => k.id)).toContain("sorted");
+    expect(ARRAY_KINDS.map((k) => k.id)).not.toContain("sorted");
   });
   it("reversed is non-increasing", () => {
     const a = generateArray("reversed", 50, 9);

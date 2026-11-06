@@ -1,4 +1,4 @@
-import type { AlgorithmInfo } from "@/lib/engine/types";
+import type { AlgorithmInfo, Complexity } from "@/lib/engine/types";
 
 export function Badge({ children, tone }: { children: React.ReactNode; tone?: "yes" | "no" | "neutral" }) {
   const cls =
@@ -20,7 +20,7 @@ export function AlgorithmBadges({ info }: { info: AlgorithmInfo }) {
   );
 }
 
-export function ComplexityTable({ info, caption }: { info: AlgorithmInfo; caption?: string }) {
+export function ComplexityTable({ info, caption }: { info: { name: string; complexity: Complexity }; caption?: string }) {
   const rows: Array<[string, string]> = [
     ["Best case", info.complexity.best],
     ["Average case", info.complexity.average],

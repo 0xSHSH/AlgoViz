@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { barValues, enterCustomArray } from "./helpers";
 
 test.describe("mobile viewport", () => {
-  for (const path of ["/", "/sort", "/compare", "/algorithms"]) {
+  for (const path of ["/", "/sort", "/compare", "/search", "/algorithms"]) {
     test(`${path} has no horizontal page overflow`, async ({ page }) => {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -33,5 +33,17 @@ test.describe("mobile viewport", () => {
     expect(b!.y).toBeGreaterThan(a!.y + a!.height - 1); // stacked vertically on a phone
     await page.getByRole("button", { name: "Skip all to end" }).click();
     await expect(page.getByTestId("shared-status")).toContainText("2 of 2 algorithms finished");
+  });
+
+  test("the search visualizer is usable: wraps cells, controls reachable, search completes", async ({ page }) => {
+    await page.goto("/search");
+    await page.getByLabel("Custom array").fill("3 6 9 12 15 18 21 24 27 30 33 36");
+    await page.getByRole("button", { name: "Use these values" }).click();
+    await page.getByLabel("Target value").fill("33");
+    for (const name of ["Step forward", "Step backward", "Play", "Skip to end", "Restart"]) {
+      await expect(page.getByRole("button", { name })).toBeVisible();
+    }
+    await page.getByRole("button", { name: "Skip to end" }).click();
+    await expect(page.getByTestId("result")).toContainText("Found 33 at index 10");
   });
 });

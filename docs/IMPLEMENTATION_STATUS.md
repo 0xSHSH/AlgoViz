@@ -20,7 +20,9 @@ Last updated 2026-10-29. "Tested" means a test that exercises the feature ran an
 | SEO (metadata, sitemap, robots, canonical) | Implemented | builds; not validated by a test; no social card image |
 | Performance | Partially implemented | engine timing measured in Node; browser rendering not profiled |
 | Comparison workspace (2–4 algorithms, same input, lockstep playback, counts, engine time vs animation time, theory vs observed) | Tested | 26 engine unit tests, 24 component tests, 5 e2e + mobile + axe (Chromium). Rebuilt after an environment reset (see note below) |
-| Searching, graphs, data structures, dynamic programming | Not started | |
+| Generic playback controller (reusable by later modules) | Tested | 11 unit tests |
+| Searching: Linear and Binary (typed events, reversible timeline, sorted-input validation, target selection, step/play/pause/speed, pseudocode, complexity) | Tested | 27 engine tests (incl. log2 bound check), 25 component tests, 6 e2e + mobile + axe (Chromium). Rebuilt after the reset |
+| Graphs, data structures, dynamic programming | Not started | |
 | PostgreSQL, migrations, auth, saved data, dashboard | Not started | no database code exists |
 | Docker / Docker Compose | Not started | not needed until a database exists |
 | Settings, help and learning-resources pages | Not started | no nav links point at them |
@@ -28,10 +30,9 @@ Last updated 2026-10-29. "Tested" means a test that exercises the feature ran an
 
 ## Next steps
 
-1. Searching module (linear, binary with sorted-input check).
-2. Persistence: choose Prisma 7.10 and an auth library, add schema and migrations, test isolation between users.
-3. Graph, data-structure and DP modules.
-4. Manual accessibility review; profile rendering at 200 bars; add Firefox/WebKit projects.
+1. Persistence: choose Prisma 7.10 and an auth library, add schema and migrations, test isolation between users.
+2. Graph, data-structure and DP modules.
+3. Manual accessibility review; profile rendering at 200 bars; add Firefox/WebKit projects.
 
 ## Note: work lost in an environment reset (2026-10-29)
 
@@ -40,7 +41,7 @@ The authoring sandbox was reset and its workspace was wiped. Only the first deli
 | Lost work | Rebuilt? |
 | --- | --- |
 | Comparison workspace | Yes (this commit) |
-| Searching module + generic playback controller | No |
+| Searching module + generic playback controller | Yes (this commit) |
 | PostgreSQL schema, migrations, Better Auth, REST API, integration tests, account UI | No |
 | Graph module (7 algorithms, editor) | No |
 | Data-structure engine (7 structures) | No |

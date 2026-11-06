@@ -1,12 +1,19 @@
 import { MAX_ARRAY_SIZE, MIN_ARRAY_SIZE, RANDOM_MAX, RANDOM_MIN } from "./limits";
 import { createRng, randomInt } from "./random";
 
-export type ArrayKind = "random" | "nearlySorted" | "reversed" | "duplicates";
+export type ArrayKind = "random" | "nearlySorted" | "reversed" | "duplicates" | "sorted";
 
 export const ARRAY_KINDS: ReadonlyArray<{ id: ArrayKind; label: string }> = [
   { id: "random", label: "Random" },
   { id: "nearlySorted", label: "Nearly sorted" },
   { id: "reversed", label: "Reversed" },
+  { id: "duplicates", label: "Many duplicates" },
+];
+
+/** Presets for the searching module, where a sorted array is the most useful starting point. */
+export const SEARCH_ARRAY_KINDS: ReadonlyArray<{ id: ArrayKind; label: string }> = [
+  { id: "sorted", label: "Sorted" },
+  { id: "random", label: "Random (unsorted)" },
   { id: "duplicates", label: "Many duplicates" },
 ];
 
@@ -34,6 +41,8 @@ export function generateArray(kind: ArrayKind, size: number, seed: number): numb
   switch (kind) {
     case "random":
       return Array.from({ length: n }, random);
+    case "sorted":
+      return Array.from({ length: n }, random).sort((a, b) => a - b);
     case "reversed":
       return Array.from({ length: n }, random).sort((a, b) => b - a);
     case "nearlySorted": {
