@@ -77,7 +77,7 @@ function rnd(n, lo = 1, hi = 100) { return Array.from({ length: n }, () => Math.
 
   // 2. Initial page state
   const fresh = new JSDOM(html, { runScripts: "dangerously", pretendToBeVisual: true });
-  console.log("\nInitial cells rendered on load:", (() => { 
+  console.log("\nInitial cells rendered on load:", (() => {
     const f = fresh.window; f.console.log = () => {}; f.alert = () => {};
     loadScripts(f);
     return f.document.querySelectorAll(".cell").length;

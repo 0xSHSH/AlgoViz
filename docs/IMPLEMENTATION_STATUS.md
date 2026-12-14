@@ -27,6 +27,10 @@ Updated 2026-12-14. Started from the uploaded bb634cf snapshot after reading its
 - Final production rerun on code commit 2bb18c4 passed all 48 Playwright checks in 2.4 minutes with two workers and a live disposable database. Chromium covered 46 cases, Firefox and WebKit one lab smoke test each. The local Firefox process used the workaround described above. A separate npm ci in a clean source export generated Prisma without an environment file. npm warned about ESLint peer ranges. Lint ran successfully.
 - Headless Chromium 156.0.8078.79 on the guest production server, 200 bars at 128×, 60 animation intervals: median 16.7 ms, p95 33.4 ms, maximum 166.6 ms. One local sample includes a long frame. It is not a cross-device performance guarantee.
 
-## Open work
+## GitHub verification
 
-GitHub rejected the push preflight with HTTP 403. No remote branch, hosted CI result or live deployment is claimed. After write access is available, push modernization-2026, verify Actions and review before merging. Test the hosting provider and production secrets, backups, mail verification and accessibility with assistive technology before a public launch. See DATABASE.md, API.md, TESTING.md and DEPLOYMENT.md.
+GitHub accepted the modernization-2026 branch. On commit 54ceb8c the [branch workflow](https://github.com/0xSHSH/AlgoViz/actions/runs/49263843010) and [pull request workflow](https://github.com/0xSHSH/AlgoViz/actions/runs/49263946121) passed. The latter ran the PostgreSQL migration, lint, type check, build, 370 Vitest tests, 48 Playwright checks and the production dependency audit (zero reported vulnerabilities). The hosted browser job used standard Playwright settings.
+
+## Before launch
+
+The original Netlify preview failed. The build log requires account access. Production deployment is deferred. Check the hosting configuration, production secrets, backups, mail verification and assistive technology before launch. See DATABASE.md, API.md, TESTING.md and DEPLOYMENT.md.
