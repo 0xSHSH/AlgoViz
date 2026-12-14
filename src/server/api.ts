@@ -106,7 +106,7 @@ export function assertSameOrigin(request: Request): void {
   const method = request.method.toUpperCase();
   if (method === "GET" || method === "HEAD" || method === "OPTIONS") return;
   const origin = request.headers.get("origin");
-  const allowed = new Set<string>([new URL(request.url).origin, new URL(readServerEnv().authUrl).origin]);
+  const allowed = new Set<string>([new URL(readServerEnv().authUrl).origin]);
   if (!origin || !allowed.has(origin)) throw new ApiError(403, "csrf_blocked", "Cross-origin request blocked.");
 }
 

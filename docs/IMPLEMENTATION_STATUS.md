@@ -48,3 +48,7 @@ The authoring sandbox was reset and its workspace was wiped. Only the first deli
 | DATABASE.md, API.md, SECURITY.md, Docker Compose, CI with Postgres | No |
 
 The headline numbers quoted in earlier reports for those modules describe the lost work, not what is in this repository.
+
+## 2026-12-14 verification
+The snapshot at bb634cf already contained the backend missing from the older report. Prisma generation was fixed for guest installs. The migration ran on disposable PostgreSQL and 351 tests passed, including comparison and search. Browser and account verification in progress.
+All 11 comparison/search Chromium cases passed in an isolated run. Both PostgreSQL browser/API tests passed, including registration, logout/login, library restore, authorization and CSRF. Compose configuration validated only.

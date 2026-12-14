@@ -1,4 +1,5 @@
 "use client";
+import {Library} from "../library";
 
 import { Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -23,6 +24,7 @@ function fmtMs(ms: number): string {
 export function CompareWorkspace() {
   const uid = useId();
   const [ids, setIds] = useState<AlgorithmId[]>(DEFAULT_IDS);
+  const [revision,bump]=useState(0);
   const [base, setBase] = useState<number[]>(() => generateArray("random", INITIAL_SIZE, INITIAL_SEED));
   const lanes = useMemo(() => buildLanes(ids, base), [ids, base]);
 
@@ -32,6 +34,7 @@ export function CompareWorkspace() {
     return p;
   });
   const snap = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
+  useEffect(()=>{const speed=Number(sessionStorage.getItem("av-speed"));if(SPEEDS.some(s=>s===speed)) player.setSpeed(speed)},[player]);
   useEffect(() => () => player.dispose(), [player]);
 
   // Reload whenever the selection or array changes. load() cancels any run in progress.
@@ -78,6 +81,10 @@ export function CompareWorkspace() {
 
   return (
     <div className="space-y-6">
+      <Library setup={{name:"",module:"COMPARE",config:{values:base,speed:snap.speed,algorithms:ids}}}
+        load={(values,item)=>{player.pause();setBase(values);bump(n=>n+1);
+          if(item?.module==="COMPARE"){player.setSpeed(item.config.speed);setIds(item.config.algorithms as AlgorithmId[])}
+        }} />
       <fieldset className="rounded-lg border border-line bg-surface p-4">
         <legend className="px-1 text-lg font-semibold">Algorithms to compare</legend>
         <p id={`${uid}-pick-hint`} className="mb-3 text-sm text-muted" data-testid="pick-hint">
@@ -109,7 +116,7 @@ export function CompareWorkspace() {
         </div>
       </fieldset>
 
-      <ArraySetup initial={base} onChange={setBase} />
+      <ArraySetup key={revision} initial={base} onChange={setBase} />
 
       <section aria-labelledby={`${uid}-play-h`} className="space-y-3">
         <h2 id={`${uid}-play-h`} className="sr-only">

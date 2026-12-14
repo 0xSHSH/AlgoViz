@@ -1,4 +1,5 @@
 "use client";
+import {Library} from "../library";
 
 import { ArrowDownAZ, Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -42,6 +43,7 @@ function parseTarget(text: string): { value: number | null; error: string | null
 export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: SearchAlgorithmId }) {
   const uid = useId();
   const [algo, setAlgo] = useState<SearchAlgorithmId>(initialAlgorithm);
+  const [revision,bump]=useState(0);
   const [base, setBase] = useState<number[]>(() => generateArray("sorted", INITIAL_SIZE, INITIAL_SEED));
   const [targetText, setTargetText] = useState<string>(() => String(generateArray("sorted", INITIAL_SIZE, INITIAL_SEED)[9]));
   const parsed = parseTarget(targetText);
@@ -50,6 +52,7 @@ export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: Searc
 
   const [player] = useState(() => new Playback(prepared.timeline, (c) => c.view()));
   const snap = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
+  useEffect(()=>{const speed=Number(sessionStorage.getItem("av-speed"));if(SPEEDS.some(s=>s===speed)) player.setSpeed(speed)},[player]);
   useEffect(() => () => player.dispose(), [player]);
 
   const loadedFor = useRef(prepared);
@@ -82,6 +85,10 @@ export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: Searc
 
   return (
     <div className="space-y-6">
+      <Library setup={{name:"",module:"SEARCH",config:{values:base,speed:snap.speed,algorithm:algo,target:targetText.trim()?Number(targetText):NaN}}}
+        load={(values,item)=>{player.pause();setBase(values);bump(n=>n+1);
+          if(item?.module==="SEARCH"){player.setSpeed(item.config.speed);setAlgo(item.config.algorithm);setTargetText(String(item.config.target))}
+        }} />
       <section aria-labelledby={`${uid}-algo-h`} className="space-y-4 rounded-lg border border-line bg-surface p-4">
         <h2 id={`${uid}-algo-h`} className="text-lg font-semibold">
           Search setup
@@ -136,7 +143,7 @@ export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: Searc
         </div>
       </section>
 
-      <ArraySetup initial={base} onChange={setBase} kinds={SEARCH_ARRAY_KINDS} initialKind="sorted" title="Array to search" />
+      <ArraySetup key={revision} initial={base} onChange={setBase} kinds={SEARCH_ARRAY_KINDS} initialKind="sorted" title="Array to search" />
 
       {unsortedAt !== -1 && (
         <div role="alert" data-testid="unsorted-alert" className="flex flex-wrap items-center gap-3 rounded-md border border-danger px-3 py-2 text-sm text-danger">

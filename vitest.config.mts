@@ -10,8 +10,6 @@ export default defineConfig({
     projects: [
       {
         // Fast tests: pure logic and components. Run in parallel.
-        plugins: [react()],
-        resolve: { alias },
         test: {
           name: "unit",
           environment: "node",
@@ -22,8 +20,6 @@ export default defineConfig({
       },
       {
         // Integration tests share one real PostgreSQL database (TEST_DATABASE_URL), so files run one at a time.
-        plugins: [react()],
-        resolve: { alias },
         test: {
           name: "integration",
           environment: "node",
