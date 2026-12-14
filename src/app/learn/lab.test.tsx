@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { render, screen, fireEvent } from "@testing-library/react";
 import { it, expect } from "vitest";
-import Learn from "./page";
+import Learn from "./learn";
 it("switches lesson, visits goal, rewinds and validates edits", () => {
   render(<Learn />);
   fireEvent.change(screen.getByLabelText("Lesson"), {

@@ -1,3 +1,4 @@
+import {names,idOf} from "./lab/lessons";
 import { ALGORITHMS } from "./engine/registry";
 import { SEARCH_ALGORITHMS } from "./search/registry";
 
@@ -8,11 +9,12 @@ import { SEARCH_ALGORITHMS } from "./search/registry";
 export interface CatalogEntry {
   slug: string;
   title: string;
-  module: "sort" | "search";
+  module: "sort" | "search" | "learn";
   href: string;
 }
 
 export const CATALOG: readonly CatalogEntry[] = [
+  ...names.map(title=>({title,slug:"learn:"+idOf(title),module:"learn" as const,href:"/learn?lesson="+idOf(title)})),
   ...ALGORITHMS.map((a) => ({ slug: `sort:${a.id}`, title: a.name, module: "sort" as const, href: `/sort?algo=${a.id}` })),
   ...SEARCH_ALGORITHMS.map((a) => ({ slug: `search:${a.id}`, title: a.name, module: "search" as const, href: `/search?algo=${a.id}` })),
 ];

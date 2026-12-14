@@ -17,6 +17,7 @@ export default defineConfig({
     launchOptions: { executablePath, args: ["--no-sandbox"] },
   },
   projects: [
+    ...(["firefox","webkit"] as const).map(browserName=>({name:browserName,use:{browserName,launchOptions:{executablePath:undefined,args:[]}},testMatch:/learn\.spec\.ts/})),
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 } }, testIgnore: /mobile\.spec\.ts/ },
     { name: "mobile", use: { ...devices["Pixel 5"] }, testMatch: /mobile\.spec\.ts/ },
   ],

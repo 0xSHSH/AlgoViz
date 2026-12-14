@@ -54,3 +54,4 @@ The snapshot at bb634cf already contained the backend missing from the older rep
 All 11 comparison/search Chromium cases passed in an isolated run. Both PostgreSQL browser/API tests passed, including registration, logout/login, library restore, authorization and CSRF. Compose configuration validated only.
 Graph lab implemented. Seven engine cases and one component test passed.
 Seven structure sandboxes implemented. Six structure cases passed, including collisions and deletion.
+Dynamic programming and catalog integration implemented. All 17 lab tests passed. WebKit and Chromium lab smoke checks passed. Firefox passed on a separate local run with content sandbox disabled for the process.
