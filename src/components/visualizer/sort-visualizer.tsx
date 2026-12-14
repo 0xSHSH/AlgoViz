@@ -1,5 +1,5 @@
 "use client";
-import {Library} from "../library";
+import {Library,useSavedSpeed} from "../library";
 
 import { Pause, Play, RotateCcw, Shuffle, SkipBack, SkipForward, StepBack, StepForward } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -44,7 +44,7 @@ export function SortVisualizer({ initialAlgorithm }: { initialAlgorithm: Algorit
 
   const first = useMemo(() => safeRun(initialAlgorithm, origin), []); // eslint-disable-line react-hooks/exhaustive-deps
   const [player, snap] = usePlayer(origin, first.events);
-  useEffect(()=>{const speed=Number(sessionStorage.getItem("av-speed"));if(SPEEDS.some(s=>s===speed)) player.setSpeed(speed)},[player]);
+  useSavedSpeed(player);
   const [engineError, setEngineError] = useState<string | null>(first.error);
 
   // Re-run whenever the algorithm or the array changes. load() cancels any run in progress.
@@ -97,7 +97,7 @@ export function SortVisualizer({ initialAlgorithm }: { initialAlgorithm: Algorit
 
   return (
     <div className="space-y-6">
-      <Library setup={{name:"",module:"SORT",config:{values:base,speed:snap.speed,algorithm:algo,arrayKind:kind}}}
+      <Library invalid={!!engineError} setup={{name:"",module:"SORT",config:{values:base,speed:snap.speed,algorithm:algo,arrayKind:kind}}}
         load={(values,item)=>{player.pause();setBase(values);setOrigin(values);setSize(values.length);setCustomText(values.join(", "));setCustomError(null);
           if(item?.module==="SORT"){player.setSpeed(item.config.speed);setAlgo(item.config.algorithm as AlgorithmId);setKind(item.config.arrayKind)}
         }} />

@@ -1,5 +1,5 @@
 "use client";
-import {Library} from "../library";
+import {Library,useSavedSpeed} from "../library";
 
 import { ArrowDownAZ, Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -52,7 +52,7 @@ export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: Searc
 
   const [player] = useState(() => new Playback(prepared.timeline, (c) => c.view()));
   const snap = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
-  useEffect(()=>{const speed=Number(sessionStorage.getItem("av-speed"));if(SPEEDS.some(s=>s===speed)) player.setSpeed(speed)},[player]);
+  useSavedSpeed(player);
   useEffect(() => () => player.dispose(), [player]);
 
   const loadedFor = useRef(prepared);
@@ -85,7 +85,7 @@ export function SearchVisualizer({ initialAlgorithm }: { initialAlgorithm: Searc
 
   return (
     <div className="space-y-6">
-      <Library setup={{name:"",module:"SEARCH",config:{values:base,speed:snap.speed,algorithm:algo,target:targetText.trim()?Number(targetText):NaN}}}
+      <Library invalid={!!inputError} setup={{name:"",module:"SEARCH",config:{values:base,speed:snap.speed,algorithm:algo,target:parsed.value??NaN}}}
         load={(values,item)=>{player.pause();setBase(values);bump(n=>n+1);
           if(item?.module==="SEARCH"){player.setSpeed(item.config.speed);setAlgo(item.config.algorithm);setTargetText(String(item.config.target))}
         }} />

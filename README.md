@@ -1,6 +1,6 @@
 # AlgoViz
 
-Interactive sorting-algorithm visualizer. Step through ten algorithms one operation at a time, go backward, and read real operation counts. No account needed.
+Interactive algorithm and data structure lessons. Step through ten algorithms one operation at a time, go backward, and read real operation counts. No account needed.
 
 Originally a vanilla HTML/CSS/JS project (still in `legacy/` and in git history), rebuilt with Next.js and TypeScript. See `docs/INITIAL_AUDIT.md` for what was found in the original and `docs/IMPLEMENTATION_STATUS.md` for exactly what is and is not finished.
 
@@ -13,7 +13,9 @@ Originally a vanilla HTML/CSS/JS project (still in `legacy/` and in git history)
 - Per-algorithm best/average/worst/space complexity, stability, pseudocode and input requirements.
 - Algorithm guide page, deep links (`/sort?algo=heap`), light/dark theme, keyboard controls, reduced-motion support.
 
-Not built yet: algorithm comparison workspace, searching, graphs, data structures, dynamic programming, accounts and database. See the status file.
+- Compare two to four sorts on identical inputs at /compare. Try linear and binary search at /search.
+- Explore seven weighted graph and traversal algorithms, seven data structures and three dynamic programming tables at /learn.
+- Optional accounts at /account store saved arrays, setups, bookmarks, completions and preferences in PostgreSQL.
 
 ## Quick start
 
@@ -38,12 +40,16 @@ npm run dev          # http://localhost:3000
 
 ## Configuration
 
-Only one optional variable, `NEXT_PUBLIC_SITE_URL` (see `.env.example`). There is no database yet, so there are no database variables.
+Use Node 24. For accounts follow [database setup](docs/DATABASE.md). See [API](docs/API.md), [testing](docs/TESTING.md), [deployment](docs/DEPLOYMENT.md) and [verification status](docs/IMPLEMENTATION_STATUS.md).
 
 ## Project layout
 
 ```
 src/lib/engine/    algorithms, event model, timeline (replay/invert), playback player
+src/lib/lab/       graph, structure and dynamic programming models
+src/lib/search/    typed search engine
+src/server/        authentication, database and services
+prisma/            schema and SQL migrations
 src/lib/arrays/    generators, validated custom-input parser, limits
 src/components/    visualizer UI, header, theme toggle
 src/app/           Next.js routes
@@ -55,7 +61,5 @@ legacy/            original static site and the baseline audit harness
 ## Known limitations
 
 - `/sort` reads a query parameter, so it needs a Node host (or a Next-capable platform); it is not a static export. See `docs/DEPLOYMENT.md`.
-- Browser testing so far covers Chromium only (Chrome 131), with mobile emulation, not real devices.
-- Rendering performance at the 200-element cap has not been profiled in a real browser.
 - Insertion, Shell and Merge sort show intermediate states where a value is temporarily duplicated; that is how those algorithms work, not a bug.
 - Bucket sort does not animate the inner sorting of each bucket.

@@ -1,26 +1,19 @@
-# Testing
+# Verification
 
-| Layer | Tool | Command | What it covers |
-| --- | --- | --- | --- |
-| Unit | Vitest | `npm test` | engine, timeline, player, array generators and parser |
-| Component | Vitest + Testing Library (jsdom) | `npm test` | visualizer behavior, theme toggle, nav |
-| End to end | Playwright (Chromium) | `npm run build && npm run test:e2e` | real-browser flows, mobile overflow, axe |
+Use Node 24 and npm ci. Run npm run lint, npm run typecheck, npm test and npm run build. The unit suite includes reversible sort/search timelines, custom input, comparison synchronization, structures, shortest paths, spanning trees, dynamic programming and interaction tests.
 
-Latest local run (2026-10-14): 237 unit/component tests passed, 24 end-to-end tests passed, lint and type check clean, production build succeeded.
+Install browsers with `npx playwright install --with-deps chromium firefox webkit`. Run `npm run test:e2e` against a fresh production build. Chromium runs the full desktop and emulated mobile checks. Firefox and WebKit run the learning lab smoke test. An installed Chromium is supported through PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH. Account cases skip unless explicitly enabled.
 
-## Running end-to-end tests
+For the complete suite, use a **disposable** database as in DATABASE.md. Set BETTER_AUTH_URL=http://localhost:3100 in .env to match Playwright. Migrate before testing. Stop any old process listening there. Run:
 
-Playwright starts `next start` on port 3100, so build first. If its own browser download is blocked, point it at an installed Chromium:
-
-```bash
-export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/path/to/chrome
+```sh
+npm run build
+TEST_ACCOUNTS=1 npx playwright test --workers=2
+npm audit --omit=dev
 ```
 
-Otherwise run `npx playwright install chromium`.
+Account tests register randomized users and exercise deletion. The UI test leaves one disposable user. Repeated runs within a minute may trigger authentication throttling. Traces can contain test session cookies, so restrict artifact access. Restore the local 3000 origin after tests.
 
-## Notes and gotchas
+To sample browser rendering, run npm start and then node scripts/profile.mjs. The script records 60 animation-frame intervals for a 200-value Bubble Sort at 128× in headless Chromium. Timing includes scheduling and any contention. It does not measure pure algorithm time. Use PROFILE_URL for an alternate local server.
 
-- **Vitest fake timers and Testing Library.** Testing Library advances fake timers through a `jest` global. Under Vitest that global does not exist and every `user-event` call hangs until timeout. The visualizer test installs a small `globalThis.jest` shim. Symptom if missing: every test using `user.click` or `user.type` times out at 5 s.
-- **Next.js route announcer.** Next adds its own empty `role="alert"` element, so e2e tests must filter alert locators by text.
-- **Mutation checks.** Test strength was checked by temporarily breaking algorithms (merge tie rule, heap loop bound, bubble early exit); each break failed the intended tests.
-- **Accessibility.** axe checks (WCAG 2 A/AA tags) pass on `/`, `/sort`, `/algorithms` in light and dark. That is not a compliance claim; manual keyboard and screen-reader review has not been done.
+Manual checklist: follow the skip link, tab through the navigation, run Next with Enter, use arrow keys on Step, rewind, trigger invalid edges, inspect focus outlines and read textual output without relying on color. Test the account and library controls with a screen reader before making accessibility claims.

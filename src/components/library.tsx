@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { SPEEDS } from "@/lib/engine/player";
+import { useEffect, useState } from "react";
 import { btn, field } from "./array-setup";
 import type { CreateConfigInput } from "@/lib/schemas";
 
@@ -24,8 +25,10 @@ type Entry = { id: string; name: string; values: number[] };
 type Setup = CreateConfigInput & { id: string };
 export function Library({
   setup,
+  invalid,
   load,
 }: {
+  invalid?: boolean;
   setup: CreateConfigInput;
   load: (values: number[], item?: Setup) => void;
 }) {
@@ -80,7 +83,7 @@ export function Library({
         </button>
         <button
           className={btn}
-          disabled={!name.trim()}
+          disabled={!name.trim() || invalid}
           onClick={() => refresh("configs", "POST", { ...setup, name })}
         >
           Save setup
@@ -115,4 +118,16 @@ export function Library({
       })}
     </details>
   );
+}
+
+export function useSavedSpeed(player: { setSpeed: (speed: number) => void }) {
+  useEffect(() => {
+    let speed: number;
+    try {
+      speed = Number(sessionStorage.getItem("av-speed"));
+    } catch {
+      return;
+    }
+    if (SPEEDS.some((s) => s === speed)) player.setSpeed(speed);
+  }, [player]);
 }

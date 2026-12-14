@@ -1,5 +1,5 @@
 "use client";
-import {Library} from "../library";
+import {Library,useSavedSpeed} from "../library";
 
 import { Pause, Play, SkipBack, SkipForward, StepBack, StepForward } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -34,7 +34,7 @@ export function CompareWorkspace() {
     return p;
   });
   const snap = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
-  useEffect(()=>{const speed=Number(sessionStorage.getItem("av-speed"));if(SPEEDS.some(s=>s===speed)) player.setSpeed(speed)},[player]);
+  useSavedSpeed(player);
   useEffect(() => () => player.dispose(), [player]);
 
   // Reload whenever the selection or array changes. load() cancels any run in progress.
@@ -81,7 +81,7 @@ export function CompareWorkspace() {
 
   return (
     <div className="space-y-6">
-      <Library setup={{name:"",module:"COMPARE",config:{values:base,speed:snap.speed,algorithms:ids}}}
+      <Library invalid={lanes.some(lane=>!!lane.error)} setup={{name:"",module:"COMPARE",config:{values:base,speed:snap.speed,algorithms:ids}}}
         load={(values,item)=>{player.pause();setBase(values);bump(n=>n+1);
           if(item?.module==="COMPARE"){player.setSpeed(item.config.speed);setIds(item.config.algorithms as AlgorithmId[])}
         }} />

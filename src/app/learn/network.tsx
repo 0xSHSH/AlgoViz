@@ -41,20 +41,29 @@ export function Network({ mode }: { mode: Graph }) {
           Number nodes from 0. {undirected ? "Undirected" : "Directed"} edges
           use one line each. Weight defaults to 1.
         </p>
-        {["Nodes", "Start", "Goal"].map((name, i) => (
-          <label key={name} className="flex justify-between">
-            {name}
-            <input
-              className={field}
-              type="number"
-              name={name.toLowerCase()}
-              min={i ? 0 : 2}
-              max={i ? 9 : 10}
-              required
-              defaultValue={[5, 0, 4][i]}
-            />
-          </label>
-        ))}
+        {["Nodes", "Start", "Goal"]
+          .slice(
+            0,
+            mode === "Kruskal" || mode === "Topological sort"
+              ? 1
+              : mode === "Dijkstra" || mode === "A*"
+                ? 3
+                : 2,
+          )
+          .map((name, i) => (
+            <label key={name} className="flex justify-between">
+              {name}
+              <input
+                className={field}
+                type="number"
+                name={name.toLowerCase()}
+                min={i ? 0 : 2}
+                max={i ? 9 : 10}
+                required
+                defaultValue={[5, 0, 4][i]}
+              />
+            </label>
+          ))}
         <label>
           Edges · from to weight
           <textarea
@@ -167,6 +176,14 @@ export function Network({ mode }: { mode: Graph }) {
                   );
                 })}
               </svg>
+              {f.labels.length > 0 && (
+                <p>
+                  Node labels ·{" "}
+                  {f.labels
+                    .map((text, index) => index + ": " + text)
+                    .join(" • ")}
+                </p>
+              )}
               <p>Visit order · {f.order.join(" → ") || "—"}</p>
               <p>
                 Chosen edges ·{" "}

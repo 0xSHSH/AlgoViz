@@ -117,8 +117,23 @@ export async function readJson<T>(request: Request, schema: ZodType<T>, maxBytes
   if (!type.toLowerCase().includes("application/json")) throw new ApiError(415, "unsupported_media_type", "Send the body as application/json.");
   const declared = Number(request.headers.get("content-length") ?? "0");
   if (Number.isFinite(declared) && declared > maxBytes) throw new ApiError(413, "payload_too_large", `The body must be at most ${maxBytes} bytes.`);
-  const text = await request.text();
-  if (Buffer.byteLength(text, "utf8") > maxBytes) throw new ApiError(413, "payload_too_large", `The body must be at most ${maxBytes} bytes.`);
+  // Enforce the cap while reading, including requests with no Content-Length.
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder();
+  let size = 0, text = "";
+  if (reader) {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      size += value.byteLength;
+      if (size > maxBytes) {
+        await reader.cancel();
+        throw new ApiError(413, "payload_too_large", `The body must be at most ${maxBytes} bytes.`);
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    text += decoder.decode();
+  }
   let data: unknown;
   try {
     data = JSON.parse(text);

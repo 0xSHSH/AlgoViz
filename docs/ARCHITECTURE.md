@@ -36,3 +36,11 @@ Measured in Node on one sandbox machine, not in browsers. A Web Worker was not a
 ## Rendering
 
 `Bars` is presentation only. State is shown by color and by pattern (stripes, dots, lines) plus a text status line, so color is never the only cue.
+
+## Learning and persistence
+
+Comparison uses a single clock with an independent reversible timeline per lane. A finished lane stays at its final frame while other lanes advance. Sampling in measureEngine times event generation after warmup. This includes recording costs and excludes rendering. Search builds typed probe events with reversible state.
+
+Graph traces preserve the order, selected edges and labels of each frame. A* uses a lower bound from the minimum edge weight per absolute ID difference. Data structures replay a bounded history on each render so undo needs no mutable shared instance. DP tables retain one reason per cell and reveal a prefix. The complexity text describes operations excluding trace copies, history replay, UI rendering and validation. Limits are ten nodes and 24 edges, 40 operations, Fibonacci index or amount 40, ten denominations and 12 letters per sequence.
+
+Account pages read the session on the server. Route handlers delegate to owner-scoped Prisma services. Server modules initialize only when configured. The lesson catalog supplies immutable slug forms for saved progress. Visiting Account applies stored theme and playback defaults to the browser tab. The library saves input and setup, not playback position.
