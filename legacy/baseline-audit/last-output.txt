@@ -1,0 +1,82 @@
+{
+ "Bubble": {
+  "empty": "PASS",
+  "single": "PASS",
+  "sorted": "PASS",
+  "reverse": "PASS",
+  "duplicates": "PASS",
+  "negatives": "PASS",
+  "random20": "PASS",
+  "random60": "PASS",
+  "100 random trials failed": 0
+ },
+ "Selection": {
+  "empty": "PASS",
+  "single": "PASS",
+  "sorted": "PASS",
+  "reverse": "PASS",
+  "duplicates": "PASS",
+  "negatives": "PASS",
+  "random20": "PASS",
+  "random60": "PASS",
+  "100 random trials failed": 0
+ },
+ "Insertion": {
+  "empty": "PASS",
+  "single": "PASS",
+  "sorted": "PASS",
+  "reverse": "PASS",
+  "duplicates": "PASS",
+  "negatives": "PASS",
+  "random20": "PASS",
+  "random60": "PASS",
+  "100 random trials failed": 0
+ },
+ "Merge": {
+  "empty": "PASS",
+  "single": "PASS",
+  "sorted": "PASS",
+  "reverse": "PASS",
+  "duplicates": "PASS",
+  "negatives": "PASS",
+  "random20": "PASS",
+  "random60": "PASS",
+  "100 random trials failed": 0
+ },
+ "Quick": {
+  "empty": "PASS",
+  "single": "PASS",
+  "sorted": "PASS",
+  "reverse": "PASS",
+  "duplicates": "PASS",
+  "negatives": "PASS",
+  "random20": "PASS",
+  "random60": "PASS",
+  "100 random trials failed": 0
+ }
+}
+
+Initial cells rendered on load: 0
+Duplicate id="menu" count: 4
+
+Manual input probes (value attr / pixel height):
+"5,3,8"        [{"v":"5","h":"19px"},{"v":"3","h":"11.399999999999999px"},{"v":"8","h":"30.4px"}]
+""             [{"v":"","h":"0px"}]
+"3,abc,7"      [{"v":"3","h":"11.399999999999999px"},{"v":"abc","h":""},{"v":"7","h":"26.599999999999998px"}]
+" 4 , 9 ,2"    [{"v":" 4 ","h":"15.2px"},{"v":" 9 ","h":"34.199999999999996px"},{"v":"2","h":"7.6px"}]
+"-5,10,3"      [{"v":"-5","h":""},{"v":"10","h":"38px"},{"v":"3","h":"11.399999999999999px"}]
+"2.5,1.5"      [{"v":"2.5","h":"9.5px"},{"v":"1.5","h":"5.699999999999999px"}]
+"400,20"       [{"v":"400","h":"1520px"},{"v":"20","h":"76px"}]
+"1,,2"         [{"v":"1","h":"3.8px"},{"v":"","h":"0px"},{"v":"2","h":"7.6px"}]
+"0,5"          [{"v":"0","h":"0px"},{"v":"5","h":"19px"}]
+
+Manual 10,9,100,2,33 sorted -> ["2","9","10","33","100"]
+
+Two concurrent starts accepted (no guard): true
+Cells after regenerate during run: 10
+
+Height factors: helper.swap uses 3.8, Merge writes use 3.5 (source-verified)
+Errors captured: [
+ "Bubble threw on []: Cannot read properties of undefined (reading 'setAttribute')"
+]
+exit 0

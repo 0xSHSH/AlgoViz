@@ -1,0 +1,5 @@
+# Security review
+
+Better Auth manages password hashing, database-backed sessions, rate limits and cookie flags. Production requires a configured origin and HTTPS for non-local accounts. App writes require the configured Origin and the authenticated user. Reads, pagination and deletes filter by user ID. Cross-user deletes return 404. Zod validates payloads, the database enforces foreign keys and uniqueness, and per-user advisory locks protect creation limits. Treat auth traces and backups as private. Never upload a real environment file.
+
+Registration currently has no email verification, password recovery or MFA. Do not rely on email ownership. Configure mail delivery and verification before opening a public service that depends on verified addresses. Enforce proxy body limits even for chunked transfers, use a least-privileged database role and monitor failed sign-ins. Automated tests cover session lifecycle, two users, invalid arrays and cross-origin writes. This review does not certify compliance.
