@@ -187,3 +187,11 @@ body {
   font-weight: 700;
 }
 .scell[data-inrange="true"] { box-shadow: 0 3px 0 0 var(--accent); }
+
+/* Use the space between the wrapping header and footer, including on short screens. */
+main:has(> .auth-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding-block: 1rem;
+}

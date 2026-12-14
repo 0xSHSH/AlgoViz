@@ -100,7 +100,7 @@ test("register, save a sort setup, restore it and log out", async ({
   await page.getByText("Create account").click();
   await page.getByLabel("Name", { exact: true }).fill("Learner");
   await page.getByLabel("Email").fill(crypto.randomUUID() + "@example.org");
-  await page.getByLabel("Password").fill(crypto.randomUUID());
+  await page.getByLabel("Password", { exact: true }).fill(crypto.randomUUID());
   await page.getByText("Register", { exact: true }).click();
   await expect(page.getByText("Sign out")).toBeVisible();
   await page.goto("/sort?algo=heap");
@@ -117,4 +117,35 @@ test("register, save a sort setup, restore it and log out", async ({
   await page.goto("/account");
   await page.getByText("Sign out").click();
   await expect(page.getByText("Sign in", { exact: true })).toBeVisible();
+});
+
+test("center account forms and reset password visibility", async ({ page }) => {
+  test.skip(!process.env.TEST_ACCOUNTS, "Requires account mode");
+  for (const [width, height] of [
+    [1280, 800],
+    [320, 720],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/account");
+    const card = page.locator(".auth-card");
+    const password = page.getByLabel("Password", { exact: true });
+    for (const action of ["Create account", "Use existing account"]) {
+      await expect(card).toBeVisible();
+      const offset = await card.evaluate((el) => {
+        const box = el.getBoundingClientRect(),
+          main = el.parentElement!.getBoundingClientRect();
+        return Math.max(
+          Math.abs(box.left + box.width / 2 - innerWidth / 2),
+          Math.abs(box.top + box.height / 2 - main.top - main.height / 2),
+          document.documentElement.scrollWidth - innerWidth,
+        );
+      });
+      expect(offset).toBeLessThanOrEqual(1);
+      await expect(password).toHaveAttribute("type", "password");
+      await page.getByRole("button", { name: "Show password" }).click();
+      await expect(password).toHaveAttribute("type", "text");
+      await page.getByRole("button", { name: action }).click();
+    }
+    await expect(password).toHaveAttribute("type", "password");
+  }
 });
