@@ -1,0 +1,34 @@
+name: Bug report
+description: Report an incorrect result or playback problem.
+body:
+  - type: markdown
+    attributes:
+      value: "Use sample data. Remove credentials, cookies and personal details from screenshots."
+  - type: textarea
+    id: environment
+    attributes:
+      label: Browser, OS and AlgoViz version
+      description: Include the commit if running locally.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the algorithm, exact input and playback steps. For graphs, include edges, weights and the starting vertex.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What result or animation did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the first incorrect step or value if known.
+    validations:
+      required: true
