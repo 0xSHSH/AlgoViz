@@ -101,3 +101,10 @@ The [modernization merge run](https://github.com/0xSHSH/AlgoViz/actions/runs/492
 - [Deployment guide](docs/DEPLOYMENT.md) and [implementation status](docs/IMPLEMENTATION_STATUS.md)
 
 The full app requires a Next.js server. Bucket Sort groups values without animating the internal sort of each bucket. Some write-based sorts temporarily show duplicate values while moving elements.
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
